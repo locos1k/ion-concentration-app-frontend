@@ -31,9 +31,10 @@ body {
 #root { width: 100%; display: flex; justify-content: center; }
 
 .screen {
-  width: 375px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 480px;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   display: flex;
   flex-direction: column;
@@ -382,3 +383,20 @@ button.like-btn:disabled, button.next-btn:disabled { opacity: 0.6; cursor: defau
 .media-picker__btn:hover { border-color: var(--green); }
 .media-picker__btn:has(input:disabled) { opacity: 0.4; pointer-events: none; }
 .media-picker .preview-media { margin-top: 8px; }
+
+/* Адаптивность: мобильная колонка 480px (лента всегда остаётся вертикальной),
+   плитка и формы расширяются на планшетах и десктопе. */
+@media (min-width: 768px) {
+  .screen:has(.grid-screen),
+  .screen:has(.form-screen) { max-width: 720px; }
+  .cards-grid { grid-template-columns: repeat(3, 1fr); }
+  .solution-card__image { height: 140px; }
+  .preview-stack { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1200px) {
+  .screen:has(.grid-screen) { max-width: 1140px; }
+  .cards-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .solution-card__image { height: 160px; }
+  .form-body { width: 100%; max-width: 640px; margin: 0 auto; }
+}

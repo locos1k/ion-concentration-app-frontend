@@ -4,6 +4,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ROUTES } from '../Routes.ts';
 import { SolutionDescription } from '../components/SolutionDescription.tsx';
 import { SolutionVideo } from '../components/SolutionVideo.tsx';
+import { LIKE_ICON_URL } from '../modules/solutions.media.ts';
 import { selectIsLoading, useAppDispatch, useAppSelector } from '../store/hooks.ts';
 import { fetchSolutionFeed, likeSolution } from '../store/thunks/solutions.thunks.ts';
 
@@ -64,12 +65,12 @@ const SolutionsFeedPage: FC = () => {
               disabled={isLoading}
               onClick={handleLike}
             >
-              <img className="like-icon" src="/img/solution-like-icon.png" alt="Лайки" />
+              <img className="like-icon" src={LIKE_ICON_URL} alt="Лайки" />
               <span>{solution.likesCount}</span>
             </button>
           ) : (
             <div className="like-btn">
-              <img className="like-icon" src="/img/solution-like-icon.png" alt="Лайки" />
+              <img className="like-icon" src={LIKE_ICON_URL} alt="Лайки" />
               <span>{solution.likesCount}</span>
             </div>
           )}

@@ -14,7 +14,7 @@ const CreatorOnly: FC<{ children: ReactNode }> = ({ children }) => {
 };
 
 const SolutionsApp: FC = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route element={<SolutionsLayout />}>
         <Route path={ROUTES.FEED} element={<SolutionsFeedPage />} />

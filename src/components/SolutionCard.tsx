@@ -4,7 +4,7 @@ import { Button, Card } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '../Routes.ts';
 import type { Solution } from '../modules/solution.model.ts';
-import { DEFAULT_IMAGE_URL } from '../modules/solutions.media.ts';
+import { DEFAULT_IMAGE_URL, LIKE_ICON_URL } from '../modules/solutions.media.ts';
 
 type Props = Pick<
   Solution,
@@ -41,7 +41,7 @@ export const SolutionCard: FC<Props> = ({
         <p className="solution-card__likes">
           <img
             className="solution-card__like-icon"
-            src="/img/solution-like-icon.png"
+            src={LIKE_ICON_URL}
             alt="Лайки"
           />
           {likesCount}
