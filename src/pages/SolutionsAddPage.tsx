@@ -46,32 +46,32 @@ const CreateForm: FC = () => {
 
   return (
     <Form className="form-body" onSubmit={handleSubmit}>
-      <div className="preview-row">
-        <MediaPreview kind="image" src={imagePreview} />
-        <MediaPreview kind="video" src={videoPreview} />
-      </div>
-
-      <Form.Group controlId="new-image">
-        <Form.Label className="field-label">Изображение</Form.Label>
-        <Form.Control
-          className="dark-input"
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/gif"
-          onChange={pickFile(setImage)}
-          required
-          disabled={isLoading}
-        />
+      <p className="field-label">Медиа</p>
+      <Form.Group controlId="new-image" className="media-picker">
+        <Form.Label className="media-picker__btn">
+          + Фото
+          <Form.Control
+            className="media-picker__input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            onChange={pickFile(setImage)}
+            disabled={isLoading}
+          />
+        </Form.Label>
+        {imagePreview && <MediaPreview kind="image" src={imagePreview} />}
       </Form.Group>
-      <Form.Group controlId="new-video">
-        <Form.Label className="field-label">Видео</Form.Label>
-        <Form.Control
-          className="dark-input"
-          type="file"
-          accept="video/mp4,video/quicktime,video/webm"
-          onChange={pickFile(setVideo)}
-          required
-          disabled={isLoading}
-        />
+      <Form.Group controlId="new-video" className="media-picker">
+        <Form.Label className="media-picker__btn">
+          + Видео
+          <Form.Control
+            className="media-picker__input"
+            type="file"
+            accept="video/mp4,video/quicktime,video/webm"
+            onChange={pickFile(setVideo)}
+            disabled={isLoading}
+          />
+        </Form.Label>
+        {videoPreview && <MediaPreview kind="video" src={videoPreview} />}
       </Form.Group>
       <Form.Group controlId="new-name">
         <Form.Label className="field-label">Название вещества</Form.Label>
@@ -85,7 +85,11 @@ const CreateForm: FC = () => {
           disabled={isLoading}
         />
       </Form.Group>
-      <Button type="submit" className="filter-btn form-submit" disabled={isLoading}>
+      <Button
+        type="submit"
+        className="filter-btn form-submit"
+        disabled={isLoading || !image || !video}
+      >
         Далее
       </Button>
     </Form>
@@ -119,7 +123,7 @@ const PublishForm: FC<{ draft: Solution }> = ({ draft }) => {
 
   return (
     <Form className="form-body" onSubmit={handleSubmit}>
-      <div className="preview-row">
+      <div className="preview-stack">
         <MediaPreview kind="image" src={draft.imageUrl} />
         <MediaPreview kind="video" src={draft.videoUrl} />
       </div>

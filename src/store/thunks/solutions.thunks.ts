@@ -2,6 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { api } from '../../api/index.ts';
 import type { PublishSolutionDto } from '../../api/Api.ts';
 import type { Solution } from '../../modules/solution.model.ts';
+import { withProxyMedia } from '../../modules/solutions.media.ts';
 import { toRequestFailure } from './request-failure.ts';
 import type { RequestFailure } from './request-failure.ts';
 
@@ -37,7 +38,7 @@ export const fetchSolutions = thunk<Solution[], SolutionsFilter>(
   async (filter, { rejectWithValue }) => {
     try {
       const response = await api.solutions.getSolutionsList(filter);
-      return response.data;
+      return response.data.map(withProxyMedia);
     } catch (error) {
       return rejectWithValue(toRequestFailure(error));
     }
@@ -53,7 +54,7 @@ export const fetchSolutionFeed = thunk<Solution, SolutionFeedArg>(
         id === undefined
           ? await api.solutions.getSolutionFeed(undefined, query)
           : await api.solutions.getSolutionFeedById(id, query);
-      return response.data;
+      return withProxyMedia(response.data);
     } catch (error) {
       return rejectWithValue(toRequestFailure(error));
     }
@@ -65,7 +66,7 @@ export const fetchSolutionDraft = thunk<Solution | null>(
   async (_, { rejectWithValue }) => {
     try {
       const response = await api.solutions.getSolutionDraft();
-      return response.data;
+      return withProxyMedia(response.data);
     } catch (error) {
       const failure = toRequestFailure(error);
       return failure.status === 404 ? null : rejectWithValue(failure);
@@ -78,7 +79,7 @@ export const createSolutionDraft = thunk<Solution, CreateSolutionDraftArg>(
   async (draft, { rejectWithValue }) => {
     try {
       const response = await api.solutions.createSolutionDraft(draft);
-      return response.data;
+      return withProxyMedia(response.data);
     } catch (error) {
       return rejectWithValue(toRequestFailure(error));
     }
@@ -90,7 +91,7 @@ export const publishSolution = thunk<Solution, PublishSolutionArg>(
   async ({ id, ...fields }, { rejectWithValue }) => {
     try {
       const response = await api.solutions.publishSolution(id, fields);
-      return response.data;
+      return withProxyMedia(response.data);
     } catch (error) {
       return rejectWithValue(toRequestFailure(error));
     }
@@ -114,7 +115,7 @@ export const likeSolution = thunk<Solution, LikeSolutionArg>(
   async ({ id, value }, { rejectWithValue }) => {
     try {
       const response = await api.solutions.likeSolution(id, { value });
-      return response.data;
+      return withProxyMedia(response.data);
     } catch (error) {
       return rejectWithValue(toRequestFailure(error));
     }
