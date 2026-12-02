@@ -175,14 +175,15 @@ body {
 }
 
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 0 var(--screen-pad) 20px;
 }
-.cards-grid .empty { grid-column: 1 / -1; }
+.cards-grid .empty { width: 100%; }
 
 .card.solution-card {
+  flex: 1 1 300px;
   background: var(--panel);
   border: 0.3px solid var(--border);
   border-radius: 12px;
@@ -384,19 +385,18 @@ button.like-btn:disabled, button.next-btn:disabled { opacity: 0.6; cursor: defau
 .media-picker__btn:has(input:disabled) { opacity: 0.4; pointer-events: none; }
 .media-picker .preview-media { margin-top: 8px; }
 
-/* Адаптивность: мобильная колонка 480px (лента всегда остаётся вертикальной),
-   плитка и формы расширяются на планшетах и десктопе. */
+/* Адаптивность плитки: flex-wrap + минимальная ширина карточки 300px (flex-basis).
+   Число колонок зависит от ширины контейнера: 480px -> 1, 720px -> 2, 1140px -> 3.
+   Лента всегда остаётся вертикальной колонкой 480px. */
 @media (min-width: 768px) {
   .screen:has(.grid-screen),
   .screen:has(.form-screen) { max-width: 720px; }
-  .cards-grid { grid-template-columns: repeat(3, 1fr); }
   .solution-card__image { height: 140px; }
   .preview-stack { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1200px) {
   .screen:has(.grid-screen) { max-width: 1140px; }
-  .cards-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .solution-card__image { height: 160px; }
   .form-body { width: 100%; max-width: 640px; margin: 0 auto; }
 }
